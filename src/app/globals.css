@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* The original Amunat design system, placed in the `components` layer.
+   Layer order is: theme → base → components → utilities, so any Tailwind
+   utility class you add (e.g. className="mt-8") still wins over it. */
+@import "../styles/site.css" layer(components);
+
+/* ---------- Page-wide parallax (driven by components/effects/Effects.tsx) ----------
+   --sy        : scroll offset in px, set per element with [data-speed]
+   --px / --py : pointer position -0.5…0.5, set on <html>
+   --depth     : how many px a [data-depth] layer moves with the pointer (negative = opposite way)
+   Uses the `translate` property, so it stacks with existing `transform` animations. */
+@layer components {
+  [data-speed],
+  [data-depth] {
+    --depth: 0;
+    translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--sy, 0px) + var(--py, 0) * var(--depth) * 1px);
+    /* keep `transform` here too, so elements with their own transform transition (.browser tilt) stay smooth */
+    transition: translate 0.5s var(--ease), transform 0.5s var(--ease);
+    will-change: translate;
+  }
+  [data-depth="4"] { --depth: 4; }
+  [data-depth="8"] { --depth: 8; }
+  [data-depth="12"] { --depth: 12; }
+  [data-depth="-8"] { --depth: -8; }
+  [data-depth="-14"] { --depth: -14; }
+  /* Photos that move inside a clipped frame are over-scaled so no edge ever shows. */
+  .about-photo img[data-speed],
+  .why-photo img[data-speed],
+  .stage-img img[data-speed],
+  .mock-img[data-speed],
+  .cta-bg img[data-speed] {
+    scale: 1.18;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-speed],
+    [data-depth] { translate: none; }
+  }
+}
+
+/* Brand palette exposed to Tailwind → bg-cream, text-terra, border-plum, font-sans … */
+@theme {
+  --color-cream: #f2e9d8;
+  --color-slate: #59718a;
+  --color-teal: #2f6f6d;
+  --color-terra: #e07a47;
+  --color-mustard: #d4a72c;
+  --color-sage: #8fa68f;
+  --color-rose: #c47c8a;
+  --color-plum: #5b3a62;
+  --color-charcoal: #1c1d21;
+  --color-ink: #1f1d1a;
+
+  --font-sans: var(--font-chillax), "Chillax", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}

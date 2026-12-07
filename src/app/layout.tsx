@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { ContactProvider } from "@/components/contact/ContactProvider";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <BackToTop />
         </ContactProvider>
+        <Analytics />
       </body>
     </html>
   );
